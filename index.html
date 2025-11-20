@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHealth City - 환경과 건강 게임</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Pretendard", sans-serif;
+      background: #f0fff4;
+      text-align: center;
+    }
+
+    header {
+      background: #2f855a;
+      color: white;
+      padding: 20px;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background: #38a169;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #2f855a;
+    }
+
+    footer {
+      padding: 20px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>🌿 EcoHealth City</header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>환경을 지켜 도시의 건강을 회복하라!</h2>
+      <p>깨끗한 공기는 최고의 약입니다.<br>당신의 선택이 도시와 시민을 지킵니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>🩺 현재 도시 상태</h3>
+      <p id="status">미세먼지: 😷 심함<br>시민 건강지수: ❤️ 50%</p>
+      <button onclick="cleanCity()">쓰레기 줍기 / 공기 정화</button>
+      <p id="result" style="margin-top: 10px; font-weight: 600;"></p>
+    </div>
+
+  </div>
+
+  <footer>© 2025 EcoHealth Project</footer>
+
+  <script>
+    let health = 50;
+
+    function cleanCity() {
+      if (health < 100) {
+        health += 10;
+        document.getElementById("status").innerHTML =
+          `미세먼지: 😊 감소 중<br>시민 건강지수: ❤️ ${health}%`;
+
+        document.getElementById("result").innerText =
+          "도시가 점점 깨끗해지고 있어요! 🌱";
+      } else {
+        document.getElementById("result").innerText =
+          "🎉 축하합니다! 완벽하게 회복된 도시를 만들었습니다!";
+      }
+    }
+  </script>
+
+</body>
+</html>
